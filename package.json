@@ -1,0 +1,39 @@
+{
+  "name": "link-bio-builder",
+  "version": "1.0.0",
+  "description": "A powerful, embeddable link-in-bio builder that creates beautiful, customizable link pages similar to Linktree",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8001"
+  },
+  "keywords": [
+    "link-in-bio",
+    "linktree",
+    "bio-link",
+    "social-links",
+    "embed",
+    "widget",
+    "vanilla-js",
+    "html",
+    "css"
+  ],
+  "author": "Link in Bio Builder Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/link-bio-builder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/link-bio-builder/issues"
+  },
+  "homepage": "https://github.com/your-username/link-bio-builder#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

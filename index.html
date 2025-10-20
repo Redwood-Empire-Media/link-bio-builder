@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link in Bio Builder v1.0.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Main Application -->
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-container">
+                <h1 class="nav-title">Link in Bio Builder</h1>
+                <div class="nav-actions">
+                    <button id="dashboardBtn" class="btn btn--secondary nav-btn active">Dashboard</button>
+                    <button id="previewBtn" class="btn btn--secondary nav-btn">Preview Widget</button>
+                </div>
+            </div>
+        </nav>
+
+
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="view active">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <div class="header-title">
+                    <h2>Create your embeddable link page</h2>
+                        <span class="version-badge">v1.0.0</span>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <!-- Left Panel - Form -->
+                    <div class="dashboard-left">
+                        <div class="form-section">
+                            <h3>Profile</h3>
+                            <div class="form-group">
+                                <label class="form-label">Profile Image</label>
+                                <div class="image-upload-container">
+                                    <div class="image-upload-options">
+                                        <button type="button" id="uploadImage" class="btn btn--primary btn--sm">
+                                            📷 Upload Image
+                                        </button>
+                                        <span class="upload-divider">or</span>
+                                <input type="url" id="profileImage" class="form-control" placeholder="https://example.com/image.jpg">
+                                    </div>
+                                    
+                                    <div class="drag-drop-zone" id="dragDropZone">
+                                        <div class="drag-drop-content">
+                                            <div class="drag-drop-icon">📁</div>
+                                            <p>Drag & drop an image here</p>
+                                            <small>or click "Upload Image" above</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="image-preview" id="imagePreview" style="display: none;">
+                                        <img id="previewImage" class="preview-image" alt="Profile preview">
+                                        <button type="button" id="removeImage" class="btn btn--outline btn--sm">Remove Image</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="displayName">Display Name</label>
+                                <input type="text" id="displayName" class="form-control" value="Your Name" placeholder="Enter your display name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="bio">Bio/Tagline</label>
+                                <textarea id="bio" class="form-control" rows="3" placeholder="Enter your bio or tagline">This is for your bio or tagline!</textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="section-header" onclick="toggleSection('stylingSection')">
+                                <h3>Styling</h3>
+                                <span class="toggle-icon" id="stylingToggle">▶</span>
+                            </div>
+                            <div class="section-content collapsed" id="stylingSection">
+                            
+                            <!-- Background Section -->
+                            <div class="sub-section background-section">
+                                <h4>Background</h4>
+                            <div class="form-group">
+                                <label class="form-label">Background</label>
+                                <div class="background-controls">
+                                    <div class="background-type-selector">
+                                        <button class="bg-type-btn active" data-type="solid">Solid</button>
+                                        <button class="bg-type-btn" data-type="gradient">Gradient</button>
+                                    </div>
+                                    <div class="color-picker-group">
+                                            <input type="color" id="backgroundColor" class="color-input" value="#1a1a1a">
+                                            <input type="color" id="backgroundColorEnd" class="color-input" value="#1a1a1a" style="display: none;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Text Section -->
+                            <div class="sub-section text-section">
+                                <h4>Text</h4>
+                                <div class="form-group">
+                                    <label class="form-label">Page Spacing</label>
+                                    <div class="spacing-style-group">
+                                        <button class="page-spacing-btn active" data-page-spacing="cozy">
+                                            <div class="spacing-preview cozy">
+                                                <div class="spacing-demo">
+                                                    <div class="spacing-element"></div>
+                                                    <div class="spacing-element"></div>
+                                                    <div class="spacing-element"></div>
+                                                </div>
+                                            </div>
+                                            <span>Cozy</span>
+                                        </button>
+                                        <button class="page-spacing-btn" data-page-spacing="normal">
+                                            <div class="spacing-preview normal">
+                                                <div class="spacing-demo">
+                                                    <div class="spacing-element"></div>
+                                                    <div class="spacing-element"></div>
+                                                    <div class="spacing-element"></div>
+                                                </div>
+                                            </div>
+                                            <span>Normal</span>
+                                        </button>
+                                        <button class="page-spacing-btn" data-page-spacing="comfortable">
+                                            <div class="spacing-preview comfortable">
+                                                <div class="spacing-demo">
+                                                    <div class="spacing-element"></div>
+                                                    <div class="spacing-element"></div>
+                                                    <div class="spacing-element"></div>
+                                                </div>
+                                            </div>
+                                            <span>Comfortable</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Text Color</label>
+                                    <input type="color" id="textColor" class="color-input" value="#ffffff">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Title Font</label>
+                                    <select id="titleFont" class="form-control">
+                                        <option value="Arial, sans-serif">Arial</option>
+                                        <option value="Helvetica, sans-serif">Helvetica</option>
+                                        <option value="Georgia, serif">Georgia</option>
+                                        <option value="Times New Roman, serif">Times New Roman</option>
+                                        <option value="Courier New, monospace">Courier New</option>
+                                        <option value="Inter, sans-serif">Inter</option>
+                                        <option value="Roboto, sans-serif">Roboto</option>
+                                        <option value="Open Sans, sans-serif">Open Sans</option>
+                                        <option value="Lato, sans-serif">Lato</option>
+                                        <option value="Montserrat, sans-serif">Montserrat</option>
+                                        <option value="Poppins, sans-serif">Poppins</option>
+                                        <option value="Source Sans Pro, sans-serif">Source Sans Pro</option>
+                                        <option value="Nunito, sans-serif">Nunito</option>
+                                        <option value="Playfair Display, serif">Playfair Display</option>
+                                        <option value="Merriweather, serif">Merriweather</option>
+                                        <option value="Crimson Text, serif">Crimson Text</option>
+                                        <option value="Fira Code, monospace">Fira Code</option>
+                                        <option value="JetBrains Mono, monospace">JetBrains Mono</option>
+                                    </select>
+                                    <div class="font-preview" id="titleFontPreview">
+                                        <span class="font-preview-text">Your Name</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Body Font</label>
+                                    <select id="bodyFont" class="form-control">
+                                        <option value="Arial, sans-serif">Arial</option>
+                                        <option value="Helvetica, sans-serif">Helvetica</option>
+                                        <option value="Georgia, serif">Georgia</option>
+                                        <option value="Times New Roman, serif">Times New Roman</option>
+                                        <option value="Courier New, monospace">Courier New</option>
+                                        <option value="Inter, sans-serif">Inter</option>
+                                        <option value="Roboto, sans-serif">Roboto</option>
+                                        <option value="Open Sans, sans-serif">Open Sans</option>
+                                        <option value="Lato, sans-serif">Lato</option>
+                                        <option value="Montserrat, sans-serif">Montserrat</option>
+                                        <option value="Poppins, sans-serif">Poppins</option>
+                                        <option value="Source Sans Pro, sans-serif">Source Sans Pro</option>
+                                        <option value="Nunito, sans-serif">Nunito</option>
+                                        <option value="Playfair Display, serif">Playfair Display</option>
+                                        <option value="Merriweather, serif">Merriweather</option>
+                                        <option value="Crimson Text, serif">Crimson Text</option>
+                                        <option value="Fira Code, monospace">Fira Code</option>
+                                        <option value="JetBrains Mono, monospace">JetBrains Mono</option>
+                                    </select>
+                                    <div class="font-preview" id="bodyFontPreview">
+                                        <span class="font-preview-text">Bio text</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Button Section -->
+                            <div class="sub-section button-section">
+                                <h4>Buttons</h4>
+                                <div class="form-group">
+                                    <label class="form-label">Button Background</label>
+                                    <div class="background-controls">
+                                        <div class="background-type-selector">
+                                            <button class="btn-bg-type-btn active" data-btn-type="solid">Solid</button>
+                                            <button class="btn-bg-type-btn" data-btn-type="gradient">Gradient</button>
+                                        </div>
+                                        <div class="color-picker-group">
+                                            <input type="color" id="buttonBackgroundColor" class="color-input" value="#444444">
+                                            <input type="color" id="buttonBackgroundColorEnd" class="color-input" value="#666666" style="display: none;">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Button Shadow</label>
+                                    <div class="shadow-style-group">
+                                        <button class="shadow-btn active" data-shadow="none">
+                                            <div class="shadow-preview none"></div>
+                                            <span>None</span>
+                                        </button>
+                                        <button class="shadow-btn" data-shadow="subtle">
+                                            <div class="shadow-preview subtle"></div>
+                                            <span>Subtle</span>
+                                        </button>
+                                        <button class="shadow-btn" data-shadow="medium">
+                                            <div class="shadow-preview medium"></div>
+                                            <span>Medium</span>
+                                        </button>
+                                        <button class="shadow-btn" data-shadow="strong">
+                                            <div class="shadow-preview strong"></div>
+                                            <span>Strong</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Button Text Color</label>
+                                    <input type="color" id="buttonColor" class="color-input" value="#ffffff">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Button Font</label>
+                                    <select id="buttonFont" class="form-control">
+                                        <option value="Arial, sans-serif">Arial</option>
+                                        <option value="Helvetica, sans-serif">Helvetica</option>
+                                        <option value="Georgia, serif">Georgia</option>
+                                        <option value="Times New Roman, serif">Times New Roman</option>
+                                        <option value="Courier New, monospace">Courier New</option>
+                                        <option value="Inter, sans-serif">Inter</option>
+                                        <option value="Roboto, sans-serif">Roboto</option>
+                                        <option value="Open Sans, sans-serif">Open Sans</option>
+                                        <option value="Lato, sans-serif">Lato</option>
+                                        <option value="Montserrat, sans-serif">Montserrat</option>
+                                        <option value="Poppins, sans-serif">Poppins</option>
+                                        <option value="Source Sans Pro, sans-serif">Source Sans Pro</option>
+                                        <option value="Nunito, sans-serif">Nunito</option>
+                                        <option value="Playfair Display, serif">Playfair Display</option>
+                                        <option value="Merriweather, serif">Merriweather</option>
+                                        <option value="Crimson Text, serif">Crimson Text</option>
+                                        <option value="Fira Code, monospace">Fira Code</option>
+                                        <option value="JetBrains Mono, monospace">JetBrains Mono</option>
+                                    </select>
+                                    <div class="font-preview" id="buttonFontPreview">
+                                        <span class="font-preview-text">Button text</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Button Style</label>
+                                <div class="button-style-group">
+                                    <button class="style-btn active" data-style="rounded">Rounded</button>
+                                    <button class="style-btn" data-style="square">Square</button>
+                                    <button class="style-btn" data-style="pill">Pill</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                    <label class="form-label">Button Spacing</label>
+                                    <div class="spacing-style-group">
+                        <button class="button-spacing-btn active" data-button-spacing="cozy">
+                            <span class="spacing-text cozy">Cozy</span>
+                        </button>
+                        <button class="button-spacing-btn" data-button-spacing="normal">
+                            <span class="spacing-text normal">Normal</span>
+                        </button>
+                        <button class="button-spacing-btn" data-button-spacing="comfortable">
+                            <span class="spacing-text comfortable">Comfortable</span>
+                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="section-header">
+                                <h3>Links</h3>
+                            </div>
+                            <button id="addLinkBtn" class="btn btn--primary add-link-btn">Add New Link</button>
+                            <div id="linksList" class="links-list">
+                                <!-- Links will be added here dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Social Media</h3>
+                            <div class="social-inputs">
+                                <div class="form-group">
+                                    <label class="form-label">📷 Instagram</label>
+                                    <input type="url" id="instagram" class="form-control" placeholder="https://instagram.com/username">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">🐦 Twitter/X</label>
+                                    <input type="url" id="twitter" class="form-control" placeholder="https://twitter.com/username">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">💼 LinkedIn</label>
+                                    <input type="url" id="linkedin" class="form-control" placeholder="https://linkedin.com/in/username">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">📘 Facebook</label>
+                                    <input type="url" id="facebook" class="form-control" placeholder="https://facebook.com/username">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">▶️ YouTube</label>
+                                    <input type="url" id="youtube" class="form-control" placeholder="https://youtube.com/@username">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">🎵 TikTok</label>
+                                    <input type="url" id="tiktok" class="form-control" placeholder="https://tiktok.com/@username">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="generateEmbedBtn" class="btn btn--primary btn--lg">Generate Embed Code</button>
+                            <button id="resetBtn" class="btn btn--outline">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel - Live Preview -->
+                    <div class="dashboard-right">
+                        <div class="preview-container">
+                            <h3>Live Preview</h3>
+                            <div id="livePreview" class="widget-preview">
+                                <!-- Preview will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Widget View -->
+        <div id="widgetView" class="view">
+            <div class="widget-container">
+                <div id="fullWidget" class="widget">
+                    <!-- Full widget will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Embed Code Modal -->
+    <div id="embedModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Embed Your Widget</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="embed-tabs">
+                    <button class="tab-btn active" data-tab="iframe">iFrame</button>
+                    <button class="tab-btn" data-tab="javascript">JavaScript</button>
+                </div>
+                
+                <div id="iframeTab" class="tab-content active">
+                    <p>Copy and paste this code into your website:</p>
+                    <textarea id="iframeCode" class="code-textarea" readonly></textarea>
+                    <button id="copyIframeBtn" class="btn btn--primary copy-btn">Copy Code</button>
+                </div>
+                
+                <div id="javascriptTab" class="tab-content">
+                    <p>Add this script tag to your website's &lt;body&gt;:</p>
+                    <textarea id="jsCode" class="code-textarea" readonly></textarea>
+                    <button id="copyJsBtn" class="btn btn--primary copy-btn">Copy Code</button>
+                </div>
+                
+                <div class="config-section">
+                    <h4>Configuration JSON:</h4>
+                    <textarea id="configJson" class="code-textarea" readonly></textarea>
+                    <button id="copyConfigBtn" class="btn btn--secondary copy-btn">Copy Config JSON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Messages -->
+    <div id="errorContainer" class="error-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
